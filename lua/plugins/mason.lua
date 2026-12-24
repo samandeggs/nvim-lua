@@ -1,5 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
-
 -- Customize Mason
 
 ---@type LazySpec
@@ -13,14 +11,19 @@ return {
       ensure_installed = {
         -- install language servers
         "lua-language-server",
+        "dockerfile-language-server",
+        "vtsls",
+        "phpactor",
 
         -- install formatters
         "stylua",
+        "hadolint",
+        "jsonlint",
+        "oxfmt",
+        "oxlint",
+        "php-cs-fixer",
 
-        -- install debuggers
-        "debugpy",
-
-        -- install any other package
+        -- CLI
         "tree-sitter-cli",
       },
     },

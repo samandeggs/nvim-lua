@@ -1,5 +1,19 @@
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
+-- NVIM_NOPERSIST=1 nvim -> this session writes no undo/swap/shada anywhere
+if vim.env.NVIM_NOPERSIST then
+  local function no_persist()
+    vim.opt.undofile = false
+    vim.opt.swapfile = false
+    vim.opt.backup = false
+    vim.opt.writebackup = false
+    vim.o.shadafile = "NONE" -- no shada read or write this session
+  end
+  no_persist()
+  -- re-assert after plugins load, in case anything re-enables these
+  vim.api.nvim_create_autocmd("VimEnter", { once = true, callback = no_persist })
+end
+
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
 if not (vim.env.LAZY or (vim.uv or vim.loop).fs_stat(lazypath)) then
@@ -25,3 +39,4 @@ end
 
 require "lazy_setup"
 require "polish"
+require "sensitive"
